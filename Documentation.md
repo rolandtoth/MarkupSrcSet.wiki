@@ -58,7 +58,7 @@ Array of ProcessWire's [image resize options](https://processwire.com/api/fieldt
 *Example: setting image quality to 80:*
 
 ```php
-<img src="..." data-srcset="<?php echo $page->featured_image->srcset('200x300,*2,*3', array('quality' => 80)) ?>" data-sizes="auto" alt="" class="lazyload" />
+<img src="..." data-srcset="<?php echo $page->featured_image->srcset('200x300,*2,*3', array('quality' => 80)); ?>" data-sizes="auto" alt="" class="lazyload" />
 ```
 
 
@@ -156,7 +156,7 @@ Use this if you prefer a transparent image src as a fallback. You can overwrite 
 The module plays together nicely with [CroppableImage3 module](https://github.com/horst-n/CroppableImage3). Just add the crop size into the chain and that's all:
 
 ```php
-<img data-srcset="<?php echo $p->portfolio_images->first()->getCrop('work-thumb')->srcset('original, /2'); ?>" data-sizes="auto" alt="" class="lazyload" />
+<img data-srcset="<?php echo $page->portfolio_images->first()->getCrop('work-thumb')->srcset('original, /2'); ?>" data-sizes="auto" alt="" class="lazyload" />
 ```
 
 Note that the `original` keyword refers to the original dimensions of the image - in this case the one you've set for the "work-thumb" crop size in CroppableImage3.

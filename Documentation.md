@@ -153,7 +153,7 @@ Use this if you prefer a transparent image src as a fallback. You can overwrite 
 
 ### Using MarkupSrcSet with CroppableImage3
 
-The module plays together nicely with [CroppableImage3 module](https://github.com/horst-n/CroppableImage3. Just add the crop size into the chain and that's all:
+The module plays together nicely with [CroppableImage3 module](https://github.com/horst-n/CroppableImage3). Just add the crop size into the chain and that's all:
 
 ```php
 <img data-srcset="<?php echo $p->portfolio_images->first()->getCrop('work-thumb')->srcset('original, /2'); ?>" data-sizes="auto" alt="" class="lazyload" />

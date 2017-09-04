@@ -62,20 +62,36 @@ Array of ProcessWire's [image resize options](https://processwire.com/api/fieldt
 ```php
 <?php $img = $page->featured_image; ?>
 
-<img src="..." data-srcset="<?php echo $img->srcset('200x300,500x750,*3') ?>" data-sizes="auto" alt="" class="lazyload" />
+<img data-srcset="<?php echo $img->srcset('200x300,500x750,*3') ?>"
+    src="..."
+    data-sizes="auto" 
+    class="lazyload"
+    alt="" />
 
-<img src="..." data-bgset="<?php echo $img->srcset('1200x900,/2,/3') ?>" data-sizes="auto" alt="" class="lazyload" />
+<img data-bgset="<?php echo $img->srcset('1200x900,/2,/3') ?>"
+    src="..." 
+    data-sizes="auto" 
+    class="lazyload"
+    alt="" />
 
-<img src="..." data-srcset="<?php echo $img->srcset('200x300,*2,*3') ?>" data-sizes="auto" alt="" class="lazyload" />
+<img data-srcset="<?php echo $img->srcset('200x300,*2,*3') ?>"
+    src="..." 
+    data-sizes="auto" 
+    class="lazyload"
+    alt="" />
 ```
 
 *Example output:*
 
 ```html
-<img src="..." data-srcset="/site/assets/files/1/photo.250x200.jpg 250w,/site/assets/files/1/photo.500x400.jpg 500w,/site/assets/files/1/photo.800x640.jpg 800w" data-sizes="auto" alt="" class="lazyload" />
+<img data-srcset="/site/assets/files/1/photo.250x200.jpg 250w,/site/assets/files/1/photo.500x400.jpg 500w,/site/assets/files/1/photo.800x640.jpg 800w"
+    src="..."
+    data-sizes="auto" 
+    class="lazyload"
+    alt="" />
 ```
 
-The "lazyload" class and the "data-sizes" attribute need to be added to the markup. The latter can be set to "auto" unless you need specific needs (consult the Lazysizes documentation to learn more).
+The "lazyload" class and the "data-sizes" attributes need to be added to the markup when used together with Lazysizes. The latter can be set to "auto" unless you need specific needs (read the Lazysizes docs for more).
 
 **Important**: if you are using `data-sizes="auto"` it is recommended to add this into your CSS (from [here](https://github.com/aFarkas/lazysizes#markup-api)):
 
@@ -91,8 +107,8 @@ Use `data-srcset` or `data-bgset` tag if you would like to use Lazysizes, otherw
 *Example: setting image quality to 80:*
 
 ```php
-<img src="..." 
-    data-srcset="<?php echo $page->featured_image->srcset('200x300,*2,*3', array('quality' => 80)); ?>"
+<img data-srcset="<?php echo $page->featured_image->srcset('200x300,*2,*3', array('quality' => 80)); ?>"
+    src="..."
     data-sizes="auto" 
     class="lazyload"
     alt="" />
@@ -120,21 +136,36 @@ This can come handy when setting the fallback src attribute:
 
 ```php
 <?php $img = $page->featured_image; ?>
-<img data-srcset="<?php echo $img->srcset('200x300,*2,*3'); ?>" src="<?php echo $img->srcsetUrls['smallest']; ?>" data-sizes="auto" alt="" class="lazyload" />
+
+<img data-srcset="<?php echo $img->srcset('200x300,*2,*3'); ?>" 
+    src="<?php echo $img->srcsetUrls['smallest']; ?>" 
+    data-sizes="auto" 
+    class="lazyload"
+    alt="" />
 ```
 
 ...or setting bgset fallback image with inline style:
 
 ```php
 <?php $img = $page->featured_image; ?>
-<div data-bgset="<?php echo $img->srcset('200x300,*2,*3'); ?>" style="background-image: url('<?php echo $img->srcsetUrls[0]; ?>');" data-sizes="auto" class="lazyload"></div>
+
+<div data-bgset="<?php echo $img->srcset('200x300,*2,*3'); ?>"
+    style="background-image: url('<?php echo $img->srcsetUrls[0]; ?>');"
+    data-sizes="auto" 
+    class="lazyload"
+    </div>
 ```
 
 ...or adding fallback image in a noscript tag:
 
 ```php
 <?php $img = $page->featured_image; ?>
-<img data-srcset="<?php echo $img->srcset('200x300,*2,*3'); ?>" data-sizes="auto" alt="" class="lazyload" />
+
+<img data-srcset="<?php echo $img->srcset('200x300,*2,*3'); ?>"
+    data-sizes="auto" 
+    class="lazyload"
+    alt="" />
+
 <noscript>
     <img src="<?php echo $img->srcsetUrls['largest']; ?>" />
 </noscript>
@@ -151,7 +182,12 @@ Use this if you prefer a transparent image src as a fallback. You can overwrite 
 
 ```php
 <?php $img = $page->featured_image; ?>
-<img data-srcset="<?php echo $img->srcset(); ?>" src="<?php echo $config->srcsetFallbackDataUri; ?>" class="lazyload" data-sizes="auto" alt="" />
+
+<img data-srcset="<?php echo $img->srcset(); ?>"
+    src="<?php echo $config->srcsetFallbackDataUri; ?>"
+    data-sizes="auto" 
+    class="lazyload"
+    alt="" />
 ```
 
 ### Using MarkupSrcSet with CroppableImage3
@@ -159,7 +195,11 @@ Use this if you prefer a transparent image src as a fallback. You can overwrite 
 The module plays together nicely with [CroppableImage3 module](https://github.com/horst-n/CroppableImage3). Just add the crop size into the chain and that's all:
 
 ```php
-<img data-srcset="<?php echo $page->portfolio_images->first()->getCrop('work-thumb')->srcset('original, /2'); ?>" data-sizes="auto" alt="" class="lazyload" />
+<img data-srcset="<?php echo $page->images->first()->getCrop('work-thumb')->srcset('original, /2'); ?>"
+    src="..."
+    data-sizes="auto" 
+    class="lazyload"
+    alt="" />
 ```
 
 Note that the `original` keyword refers to the original dimensions of the image - in this case the one you've set for the "work-thumb" crop size in CroppableImage3.

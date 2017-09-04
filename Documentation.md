@@ -13,7 +13,7 @@
 $image->srcset($sets [, $options])
 ```
 
-- **$sets**: string of comma-separated image sizes, optionally with a multiplier or divisor (see the section on Sets below)
+- **$sets**: comma-separated image sizes, optionally with a multiplier or divisor (see the section on Sets below)
 - **$options**: ProcessWire image resize option array (optional)
 
 

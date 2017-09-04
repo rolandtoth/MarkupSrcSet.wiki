@@ -38,11 +38,11 @@ There is no limit on the number of sets.
 
 `800x400, /2, *2` => 800x400, 400x200, 1600x800
 
-`800x0, /2, *2` => 800x200, 400x100, 1600x400 (provided that the original image ratio was 4:1)
+`800x0, /2, *2` => 800x200, 400x100, 1600x400 (provided that the original ratio was 4:1)
 
 One exception to the "WxH should be first" rule is that you can use the keyword `original`:
 
-`original, 600x0, 300x0` => 900x600, 600x400, 300x200 (provided that the original image was 900x600)
+`original, 600x0, 300x0` => 900x600, 600x400, 300x200 (if the original image was 900x600px)
 
 *Tips:*
 
@@ -54,12 +54,6 @@ One exception to the "WxH should be first" rule is that you can use the keyword 
 #### Options
 
 Array of ProcessWire's [image resize options](https://processwire.com/api/fieldtypes/images/).
-
-*Example: setting image quality to 80:*
-
-```php
-<img src="..." data-srcset="<?php echo $page->featured_image->srcset('200x300,*2,*3', array('quality' => 80)); ?>" data-sizes="auto" alt="" class="lazyload" />
-```
 
 
 ## Examples
@@ -94,6 +88,15 @@ img[data-sizes="auto"] {
 
 Use `data-srcset` or `data-bgset` tag if you would like to use Lazysizes, otherwise use `srcset`.
 
+*Example: setting image quality to 80:*
+
+```php
+<img src="..." 
+    data-srcset="<?php echo $page->featured_image->srcset('200x300,*2,*3', array('quality' => 80)); ?>"
+    data-sizes="auto" 
+    class="lazyload"
+    alt="" />
+```
 
 ## Helpers
 

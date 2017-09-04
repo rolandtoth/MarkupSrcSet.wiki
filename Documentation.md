@@ -114,6 +114,9 @@ Use `data-srcset` or `data-bgset` tag if you would like to use Lazysizes, otherw
     alt="" />
 ```
 
+The `src` attributes in the above examples were left empty but you should fill them with data according to your desired markup pattern strategy. See the Helpers section how the module can help you with this.
+
+
 ## Helpers
 
 The module comes with some helpers to support [markup patterns](https://github.com/aFarkas/lazysizes#recommendedpossible-markup-patterns).

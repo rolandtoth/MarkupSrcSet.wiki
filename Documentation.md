@@ -30,15 +30,15 @@ The rest of the sets can be specified in either the same format or using multipl
 
 There is no limit on the number of sets.
 
-*Examples:*
+*Set examples:*
 
-`1200x900, 600x450, 300x225`
+- `120* 0x900, 600x450, 300x225`
 
-`1200x900, /2, /3` => 1200x900, 600x450, 400x300
+- `1200x900, /2, /3` => 1200x900, 600x450, 400x300
 
-`800x400, /2, *2` => 800x400, 400x200, 1600x800
+- `800x400, /2, *2` => 800x400, 400x200, 1600x800
 
-`800x0, /2, *2` => 800x200, 400x100, 1600x400 (provided that the original ratio was 4:1)
+- `800x0, /2, *2` => 800x200, 400x100, 1600x400 (provided that the original ratio was 4:1)
 
 One exception to the "WxH should be first" rule is that you can use the keyword `original`:
 

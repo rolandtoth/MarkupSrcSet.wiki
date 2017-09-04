@@ -2,7 +2,7 @@
 
 1. Install the module
 
-1. Use method $image->srcset($sets[, $options]) in template files to generate markup
+1. Use method $image->srcset(parameters...) in template files to generate markup
 
 **Note**: the module got a major rewrite in version 0.1. Syntax and usage instructions have been completely changed, please read the docs carefully.
 

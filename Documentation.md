@@ -48,6 +48,7 @@ One exception to the "WxH should be first" rule is that you can use the keyword 
 
 - set the base set to the largest image size you need and use divisors for smaller ones (it's easier to understand)
 - use `0` for width or height and the other dimension will be calculated by ProcessWire from the image ratio
+- use `original` as the first set to use the original dimensions of the image
 
 
 #### Options
@@ -149,6 +150,17 @@ Use this if you prefer a transparent image src as a fallback. You can overwrite 
 <?php $img = $page->featured_image; ?>
 <img data-srcset="<?php echo $img->srcset(); ?>" src="<?php echo $config->srcsetFallbackDataUri; ?>" class="lazyload" data-sizes="auto" alt="" />
 ```
+
+### Using MarkupSrcSet with CroppableImage3
+
+The module plays together nicely with [CroppableImage3 module](https://github.com/horst-n/CroppableImage3. Just add the crop size into the chain and that's all:
+
+```php
+<img data-srcset="<?php echo $p->portfolio_images->first()->getCrop('work-thumb')->srcset('original, /2'); ?>" data-sizes="auto" alt="" class="lazyload" />
+```
+
+Note that the `original` keyword refers to the original dimensions of the image - in this case the one you've set for the "work-thumb" crop size in CroppableImage3.
+
 
 ## Module settings
 

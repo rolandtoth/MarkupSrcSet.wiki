@@ -22,7 +22,7 @@ $image->srcset($sets [, $options])
 
 #### Sets
 
-Sets are comma-separated list of the desired image variation dimensions. For convenience reasons it is possible to use a number as a multiplier/divisor to calculate new sets.
+Sets are comma-separated list of the desired image variation dimensions. For convenience reasons it is possible to use a number as a multiplier/divisor to calculate additional sets.
 
 The first set is the base size and needs to be in a **width** x **height** format (eg. `640x210`). It doesn't have to be the smallest set, you can start with any size.
 

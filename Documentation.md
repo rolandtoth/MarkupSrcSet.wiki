@@ -68,17 +68,16 @@ Array of ProcessWire's [image resize options](https://processwire.com/api/fieldt
     class="lazyload"
     alt="" />
 
-<img data-bgset="<?php echo $img->srcset('1200x900,/2,/3') ?>"
-    src="..." 
-    data-sizes="auto" 
-    class="lazyload"
-    alt="" />
-
 <img data-srcset="<?php echo $img->srcset('200x300,*2,*3') ?>"
     src="..." 
     data-sizes="auto" 
     class="lazyload"
     alt="" />
+
+<div data-bgset="<?php echo $img->srcset('1200x900,/2,/3') ?>"
+    data-sizes="auto" 
+    class="lazyload">
+</div>
 ```
 
 *Example output:*
@@ -155,8 +154,8 @@ This can come handy when setting the fallback src attribute:
 <div data-bgset="<?php echo $img->srcset('200x300,*2,*3'); ?>"
     style="background-image: url('<?php echo $img->srcsetUrls[0]; ?>');"
     data-sizes="auto" 
-    class="lazyload"
-    </div>
+    class="lazyload">
+</div>
 ```
 
 ...or adding fallback image in a noscript tag:

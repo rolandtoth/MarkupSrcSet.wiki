@@ -42,7 +42,7 @@ There is no limit on the number of sets.
 
 One exception to the "WxH should be first" rule is that you can use the keyword `original`:
 
-- `original, 600x0, 300x0` => 900x600, 600x400, 300x200 (if the original image was 900x600px)
+- `original, 600x0, 300x0` => 900x600, 600x400, 300x200 (if the input image is 900x600px)
 
 *Tips:*
 
